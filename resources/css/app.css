@@ -1,0 +1,135 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+.field-example {
+    margin-top: 0.25rem;
+    color: #7a8fa7;
+    font-size: 0.75rem;
+    line-height: 1.25rem;
+}
+
+.news-card-title {
+    display: -webkit-box;
+    height: 2.5rem;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+}
+
+main form[action*="reports"] > label {
+    text-align: center;
+}
+
+main form[action*="reports"] ~ section table th,
+main form[action*="reports"] ~ section table td {
+    text-align: center !important;
+}
+
+main section.mt-8.overflow-hidden.rounded-xl.border.bg-white,
+main section.mt-6.rounded-xl.border.border-amber-200.bg-amber-50.p-5 {
+    display: none;
+}
+
+.batch-action {
+    display: inline-flex !important;
+    min-width: 4.75rem;
+    height: 2.5rem;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid transparent !important;
+    border-radius: 0.75rem !important;
+    padding: 0 0.75rem !important;
+    font-size: 0.75rem !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.batch-action:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px rgba(15, 23, 42, 0.12);
+}
+
+.batch-action-review {
+    border-color: #fcd34d !important;
+    background: #fffbeb !important;
+    color: #92400e !important;
+}
+
+.batch-action-edit {
+    border-color: #cbd5e1 !important;
+    background: #f8fafc !important;
+    color: #334155 !important;
+}
+
+.batch-action-delete {
+    border-color: #fecdd3 !important;
+    background: #fff1f2 !important;
+    color: #be123c !important;
+}
+
+main .import-review-family-card {
+    padding: 1.25rem !important;
+}
+
+main .import-review-family-card .import-review-family-summary {
+    padding: 0 0 1.25rem !important;
+}
+
+main .import-review-family-card .import-review-resident {
+    padding: 1.25rem 0 !important;
+}
+
+.import-review-save {
+    border: 1px solid #86efac;
+    background: #dcfce7;
+    color: #166534;
+    box-shadow: 0 3px 8px rgba(22, 101, 52, 0.12);
+}
+
+.import-review-save:hover {
+    background: #bbf7d0;
+    color: #14532d;
+    box-shadow: 0 6px 14px rgba(22, 101, 52, 0.18);
+    transform: translateY(-1px);
+}
+
+body.dark-mode .import-review-save {
+    border-color: #15803d;
+    background: #14532d;
+    color: #bbf7d0;
+}
+
+body.dark-mode .import-review-save:hover {
+    background: #166534;
+    color: #dcfce7;
+}
+
+body.dark-mode .batch-action-review {
+    border-color: #92400e !important;
+    background: #422006 !important;
+    color: #fed7aa !important;
+}
+
+body.dark-mode .batch-action-edit {
+    border-color: #475569 !important;
+    background: #1e293b !important;
+    color: #cbd5e1 !important;
+}
+
+body.dark-mode .batch-action-delete {
+    border-color: #9f1239 !important;
+    background: #4c0519 !important;
+    color: #fecdd3 !important;
+}
