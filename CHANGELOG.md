@@ -2,6 +2,11 @@
 
 Seluruh perubahan penting pada proyek ini dicatat dalam berkas ini mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/).
 
+## [1.0.5] - 2026-12-08
+
+### Diperbaiki
+- Perbaikan: Menghapus penimpaan `sidebarLogo.src` ke jalur root `/images/...` pada `resources/js/app.js` dan mengompilasi ulang aset `public/build/` agar logo sidebar tetap tampil di subfolder `/bss`.
+
 ## [1.0.4] - 2026-12-08
 
 ### Diperbaiki

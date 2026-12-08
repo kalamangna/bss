@@ -7,14 +7,15 @@ window.L = L;
 const sidebarHeader = document.querySelector('aside > div:first-child');
 const sidebarLogo = sidebarHeader?.querySelector('img[alt="Logo BSS Bongki"]');
 
+const appBasePath = window.location.pathname === '/bss' || window.location.pathname.startsWith('/bss/') ? '/bss' : '';
+
 if (sidebarLogo) {
-	sidebarLogo.src = '/images/logo-bss-bongki.png?v=2';
 	sidebarLogo.loading = 'eager';
 } else if (sidebarHeader) {
 	const logoFrame = document.createElement('div');
 	logoFrame.className = 'flex h-10 w-10 items-center justify-center rounded-xl border border-[#d6f1e6] bg-[#effbf6]';
 	const logoImage = document.createElement('img');
-	logoImage.src = '/images/logo-bss-bongki.png?v=2';
+	logoImage.src = `${appBasePath}/images/logo-bss-bongki.png?v=2`;
 	logoImage.alt = 'Logo BSS Bongki';
 	logoImage.className = 'h-8 w-8 rounded-lg object-contain';
 	logoFrame.appendChild(logoImage);
