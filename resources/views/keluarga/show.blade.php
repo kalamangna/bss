@@ -607,7 +607,7 @@
             inset: 0;
             background:
                 linear-gradient(115deg, rgba(247, 239, 226, 0.84), rgba(235, 226, 211, 0.68) 52%, rgba(245, 232, 214, 0.8)),
-                url('/images/kantor-kelurahan-bongki.png') center / cover;
+                url('{{ asset('images/kantor-kelurahan-bongki.png') }}') center / cover;
             content: '';
             filter: blur(2px);
             transform: scale(1.02);
@@ -696,7 +696,7 @@
         body.dark-mode .family-detail-page::before {
             background:
                 linear-gradient(115deg, rgba(2, 6, 23, 0.9), rgba(15, 23, 42, 0.84) 52%, rgba(17, 24, 39, 0.9)),
-                url('/images/kantor-kelurahan-bongki.png') center / cover;
+                url('{{ asset('images/kantor-kelurahan-bongki.png') }}') center / cover;
             filter: blur(2px) saturate(65%);
         }
 
