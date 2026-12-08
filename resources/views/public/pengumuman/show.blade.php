@@ -39,13 +39,13 @@
                                 <button
                                     type="button"
                                     class="news-photo-trigger absolute inset-0 block h-full w-full overflow-hidden focus:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-emerald-400"
-                                    data-photo-src="{{ '/storage/'.ltrim($photos->first()->path_file, '/') }}"
+                                    data-photo-src="{{ asset('storage/'.ltrim($photos->first()->path_file, '/')) }}"
                                     data-photo-alt="Gambar pengumuman {{ $pengumuman->judul }}"
                                     data-photo-caption="{{ $pengumuman->judul }}"
                                     data-photo-index="0"
                                     aria-label="Perbesar gambar pengumuman {{ $pengumuman->judul }}"
                                 >
-                                    <img src="{{ '/storage/'.ltrim($photos->first()->path_file, '/') }}" alt="" fetchpriority="high" class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.02]">
+                                    <img src="{{ asset('storage/'.ltrim($photos->first()->path_file, '/')) }}" alt="" fetchpriority="high" class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.02]">
                                 </button>
                             </div>
                         </figure>
@@ -86,7 +86,7 @@
                     @forelse ($pengumumanTerbaru as $item)
                         <a href="{{ route('public.pengumuman.show', $item->slug) }}" class="news-latest-link group flex items-center gap-3 rounded-xl p-2 transition hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500">
                             <span class="h-16 w-20 shrink-0 overflow-hidden rounded-lg">
-                                <img src="{{ $item->gambar ? '/storage/'.ltrim($item->gambar, '/') : asset('images/kantor-kelurahan-bongki.png') }}" alt="" loading="lazy" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105 group-focus-visible:scale-105">
+                                <img src="{{ $item->gambar ? asset('storage/'.ltrim($item->gambar, '/')) : asset('images/kantor-kelurahan-bongki.png') }}" alt="" loading="lazy" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105 group-focus-visible:scale-105">
                             </span>
                             <span class="min-w-0">
                                 <time class="text-[10px] font-semibold text-slate-500">{{ $item->tanggal_publish?->locale('id')->translatedFormat('d M Y') ?? $item->created_at->locale('id')->translatedFormat('d M Y') }}</time>

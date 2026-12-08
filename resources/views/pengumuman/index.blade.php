@@ -37,7 +37,7 @@
                                 <td class="whitespace-nowrap px-4 py-3 text-center text-slate-500">{{ $pengumumen->firstItem() + $loop->index }}</td>
                                 <td class="px-4 py-3">
                                     @if ($pengumuman->gambar)
-                                        <img src="{{ '/storage/'.ltrim($pengumuman->gambar, '/') }}" alt="Gambar {{ $pengumuman->judul }}" class="mx-auto h-14 w-20 rounded-lg border border-slate-200 object-cover">
+                                        <img src="{{ asset('storage/'.ltrim($pengumuman->gambar, '/')) }}" alt="Gambar {{ $pengumuman->judul }}" class="mx-auto h-14 w-20 rounded-lg border border-slate-200 object-cover">
                                     @else
                                         <span class="block text-center text-xs text-slate-400">Tidak ada gambar</span>
                                     @endif

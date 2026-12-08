@@ -20,7 +20,7 @@
         @if ($pengumuman?->gambar)
             <div class="rounded-xl border border-slate-200 bg-slate-50 p-3">
                 <p class="text-sm font-semibold text-slate-700">Gambar saat ini</p>
-                <img src="{{ '/storage/'.ltrim($pengumuman->gambar, '/') }}" alt="Gambar {{ $pengumuman->judul }}" class="mt-2 h-40 w-full rounded-lg object-cover">
+                <img src="{{ asset('storage/'.ltrim($pengumuman->gambar, '/')) }}" alt="Gambar {{ $pengumuman->judul }}" class="mt-2 h-40 w-full rounded-lg object-cover">
             </div>
         @endif
         <label class="block text-sm font-semibold text-slate-700">Gambar pengumuman (JPG, PNG, atau WEBP; maksimal 2 MB)

@@ -16,7 +16,7 @@
                         <a href="{{ route('public.pengumuman.show', $pengumuman->slug) }}" class="block" aria-label="Baca pengumuman: {{ $pengumuman->judul }}">
                             <div class="relative aspect-[16/9] overflow-hidden bg-slate-100">
                                 <img
-                                    src="{{ $pengumuman->gambar ? '/storage/'.ltrim($pengumuman->gambar, '/') : asset('images/kantor-kelurahan-bongki.png') }}"
+                                    src="{{ $pengumuman->gambar ? asset('storage/'.ltrim($pengumuman->gambar, '/')) : asset('images/kantor-kelurahan-bongki.png') }}"
                                     alt="{{ $pengumuman->judul }}"
                                     loading="lazy"
                                     class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"

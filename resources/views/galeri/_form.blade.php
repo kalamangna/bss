@@ -29,7 +29,7 @@
                     'grid-cols-3' => $currentPhotos->count() === 3,
                 ])>
                     @foreach ($currentPhotos as $photo)
-                        <img src="{{ '/storage/'.ltrim($photo->path_file, '/') }}" alt="Foto {{ $galeri->judul }} {{ $loop->iteration }}" class="h-32 w-full rounded-lg object-cover">
+                        <img src="{{ asset('storage/'.ltrim($photo->path_file, '/')) }}" alt="Foto {{ $galeri->judul }} {{ $loop->iteration }}" class="h-32 w-full rounded-lg object-cover">
                     @endforeach
                 </div>
                 <p class="mt-2 text-xs text-slate-500">Foto saat ini.</p>

@@ -47,7 +47,7 @@
                                         'hidden' => ! $loop->first,
                                     ])
                                     data-carousel-slide
-                                    data-photo-src="{{ '/storage/'.ltrim($photo->path_file, '/') }}"
+                                    data-photo-src="{{ asset('storage/'.ltrim($photo->path_file, '/')) }}"
                                     data-photo-alt="Foto berita {{ $berita->judul }} {{ $loop->iteration }}"
                                     data-photo-caption="{{ $berita->judul }}"
                                     data-photo-index="{{ $loop->index }}"
@@ -55,7 +55,7 @@
                                     @if (! $loop->first) aria-hidden="true" tabindex="-1" @endif
                                 >
                                     <img
-                                        src="{{ '/storage/'.ltrim($photo->path_file, '/') }}"
+                                        src="{{ asset('storage/'.ltrim($photo->path_file, '/')) }}"
                                         alt=""
                                         @if ($loop->first) fetchpriority="high" @else loading="lazy" @endif
                                         class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.02]"
@@ -159,7 +159,7 @@
                         <a href="{{ route('public.berita.show', $item->slug) }}" class="news-latest-link group flex items-center gap-3 rounded-xl p-2 transition hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500">
                             <span class="h-16 w-20 shrink-0 overflow-hidden rounded-lg">
                                 <img
-                                    src="{{ $thumbnail ? '/storage/'.ltrim($thumbnail, '/') : asset('images/kantor-kelurahan-bongki.png') }}"
+                                    src="{{ $thumbnail ? asset('storage/'.ltrim($thumbnail, '/')) : asset('images/kantor-kelurahan-bongki.png') }}"
                                     alt=""
                                     loading="lazy"
                                     class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105 group-focus-visible:scale-105"

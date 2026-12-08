@@ -1,7 +1,7 @@
 <article class="organization-person-card flex w-full max-w-[220px] min-w-0 flex-col items-center text-center">
     <div class="aspect-[4/5] w-28 overflow-hidden rounded-xl border border-slate-200 bg-white p-1 shadow-sm">
         @if ($pejabat->foto_path)
-            <img src="{{ '/storage/'.ltrim($pejabat->foto_path, '/') }}" alt="Foto {{ $pejabat->nama_lengkap }}" class="block h-full w-full rounded-lg object-cover">
+            <img src="{{ asset('storage/'.ltrim($pejabat->foto_path, '/')) }}" alt="Foto {{ $pejabat->nama_lengkap }}" class="block h-full w-full rounded-lg object-cover">
         @else
             <span class="flex h-full w-full items-center justify-center rounded-lg bg-emerald-50 text-4xl font-bold text-emerald-800">{{ strtoupper(substr($pejabat->nama_lengkap, 0, 1)) }}</span>
         @endif

@@ -29,7 +29,7 @@
                                 ]) data-news-card-carousel>
                                     @forelse ($cardPhotos as $photoPath)
                                         <img
-                                            src="{{ '/storage/'.ltrim($photoPath, '/') }}"
+                                            src="{{ asset('storage/'.ltrim($photoPath, '/')) }}"
                                             alt="{{ $berita->judul }}"
                                             loading="lazy"
                                             @class([

@@ -26,7 +26,7 @@
                                             'gallery-photo-trigger absolute inset-0 block h-full w-full overflow-hidden focus:outline-none focus-visible:z-10 focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-emerald-400',
                                             'hidden' => ! $loop->first,
                                         ])
-                                        data-photo-src="{{ '/storage/'.ltrim($foto->path_file, '/') }}"
+                                        data-photo-src="{{ asset('storage/'.ltrim($foto->path_file, '/')) }}"
                                         data-photo-alt="Foto {{ $galeri->judul }} {{ $loop->iteration }}"
                                         data-photo-caption="{{ $galeri->judul }}"
                                         data-gallery-id="{{ $galeri->id }}"
@@ -35,7 +35,7 @@
                                         @if (! $loop->first) aria-hidden="true" tabindex="-1" @endif
                                     >
                                         <img
-                                            src="{{ '/storage/'.ltrim($foto->path_file, '/') }}"
+                                            src="{{ asset('storage/'.ltrim($foto->path_file, '/')) }}"
                                             alt=""
                                             @if ($loop->first) fetchpriority="high" @else loading="lazy" @endif
                                             class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.02]"

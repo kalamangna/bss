@@ -37,7 +37,7 @@
                         <tr>
                             <td class="px-4 py-2.5 text-center">
                                 @if ($pejabat->foto_path)
-                                    <img src="{{ '/storage/'.ltrim($pejabat->foto_path, '/') }}" alt="Foto {{ $pejabat->nama_lengkap }}" class="mx-auto h-9 w-9 rounded-full border border-white/70 object-cover shadow-sm">
+                                    <img src="{{ asset('storage/'.ltrim($pejabat->foto_path, '/')) }}" alt="Foto {{ $pejabat->nama_lengkap }}" class="mx-auto h-9 w-9 rounded-full border border-white/70 object-cover shadow-sm">
                                 @else
                                     <span class="mx-auto flex h-9 w-9 items-center justify-center rounded-full bg-[#deeee5] text-xs font-bold text-[#4f8178]">{{ strtoupper(substr($pejabat->nama_lengkap, 0, 1)) }}</span>
                                 @endif

@@ -16,7 +16,7 @@
         <article class="mt-5 overflow-hidden rounded-2xl border border-emerald-100 bg-white shadow-sm ring-1 ring-emerald-950/5">
             @if ($pengumuman->gambar)
                 <div class="pt-3">
-                    <img src="{{ '/storage/'.ltrim($pengumuman->gambar, '/') }}" alt="Gambar {{ $pengumuman->judul }}" class="max-h-[32rem] w-full bg-slate-50 object-contain">
+                    <img src="{{ asset('storage/'.ltrim($pengumuman->gambar, '/')) }}" alt="Gambar {{ $pengumuman->judul }}" class="max-h-[32rem] w-full bg-slate-50 object-contain">
                 </div>
             @endif
             <div class="space-y-4 p-5 sm:p-7">

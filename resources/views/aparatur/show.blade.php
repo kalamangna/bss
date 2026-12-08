@@ -40,7 +40,7 @@
             <section class="aparatur-card flex min-h-[360px] flex-col items-center justify-center px-6 py-10 text-center">
                 <div class="relative">
                     @if ($aparatur->foto_path)
-                        <img src="{{ '/storage/'.ltrim($aparatur->foto_path, '/') }}" alt="Foto {{ $aparatur->nama_lengkap }}" class="h-40 w-40 rounded-full border-4 border-emerald-50 object-cover shadow-md">
+                        <img src="{{ asset('storage/'.ltrim($aparatur->foto_path, '/')) }}" alt="Foto {{ $aparatur->nama_lengkap }}" class="h-40 w-40 rounded-full border-4 border-emerald-50 object-cover shadow-md">
                     @else
                         <span class="flex h-40 w-40 items-center justify-center rounded-full border-4 border-emerald-50 bg-emerald-100 text-5xl font-bold text-emerald-800">{{ strtoupper(substr($aparatur->nama_lengkap, 0, 1)) }}</span>
                     @endif

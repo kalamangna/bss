@@ -39,11 +39,11 @@
                                     @if ($galeri->fotos->isNotEmpty())
                                         <div class="flex -space-x-2 justify-center">
                                             @foreach ($galeri->fotos->take(3) as $foto)
-                                                <img src="{{ '/storage/'.ltrim($foto->path_file, '/') }}" alt="Foto {{ $galeri->judul }} {{ $loop->iteration }}" class="h-14 w-16 rounded-lg border-2 border-white object-cover">
+                                                <img src="{{ asset('storage/'.ltrim($foto->path_file, '/')) }}" alt="Foto {{ $galeri->judul }} {{ $loop->iteration }}" class="h-14 w-16 rounded-lg border-2 border-white object-cover">
                                             @endforeach
                                         </div>
                                     @else
-                                        <img src="{{ '/storage/'.ltrim($galeri->gambar, '/') }}" alt="Foto {{ $galeri->judul }}" class="h-14 w-20 rounded-lg border border-slate-200 object-cover">
+                                        <img src="{{ asset('storage/'.ltrim($galeri->gambar, '/')) }}" alt="Foto {{ $galeri->judul }}" class="h-14 w-20 rounded-lg border border-slate-200 object-cover">
                                     @endif
                                 </td>
                                 <td class="min-w-64 px-4 py-3 text-center">

@@ -38,7 +38,7 @@
 </label>
 @if (!empty($aparatur?->foto_path))
     <div class="flex items-center gap-3 text-sm text-slate-600">
-        <img src="{{ '/storage/'.ltrim($aparatur->foto_path, '/') }}" alt="Foto {{ $aparatur->nama_lengkap }}" class="h-16 w-16 rounded-full object-cover">
+        <img src="{{ asset('storage/'.ltrim($aparatur->foto_path, '/')) }}" alt="Foto {{ $aparatur->nama_lengkap }}" class="h-16 w-16 rounded-full object-cover">
         Foto saat ini
     </div>
 @endif

@@ -28,7 +28,7 @@
                     <p class="text-sm font-semibold text-slate-700">Gambar saat ini</p>
                     <div class="mt-2 grid grid-cols-2 gap-3 sm:grid-cols-3">
                         @foreach ($currentPhotos as $photo)
-                            <img src="{{ '/storage/'.ltrim($photo->path_file, '/') }}" alt="Foto berita {{ $berita->judul }} {{ $loop->iteration }}" class="h-28 w-full rounded-lg border border-slate-200 object-cover">
+                            <img src="{{ asset('storage/'.ltrim($photo->path_file, '/')) }}" alt="Foto berita {{ $berita->judul }} {{ $loop->iteration }}" class="h-28 w-full rounded-lg border border-slate-200 object-cover">
                         @endforeach
                     </div>
                 </div>

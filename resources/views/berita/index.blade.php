@@ -35,7 +35,7 @@
                                 <td class="whitespace-nowrap px-4 py-3 text-center text-slate-500">{{ $beritas->firstItem() + $loop->index }}</td>
                                 <td class="px-4 py-3">
                                     @if ($berita->fotos->isNotEmpty() || $berita->gambar)
-                                        <img src="{{ '/storage/'.ltrim($berita->fotos->first()?->path_file ?? $berita->gambar, '/') }}" alt="Gambar {{ $berita->judul }}" class="mx-auto h-14 w-20 rounded-lg border border-slate-200 object-cover">
+                                        <img src="{{ asset('storage/'.ltrim($berita->fotos->first()?->path_file ?? $berita->gambar, '/')) }}" alt="Gambar {{ $berita->judul }}" class="mx-auto h-14 w-20 rounded-lg border border-slate-200 object-cover">
                                     @else
                                         <span class="block text-center text-xs text-slate-400">Tidak ada gambar</span>
                                     @endif

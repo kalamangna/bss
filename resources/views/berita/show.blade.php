@@ -24,13 +24,13 @@
                     <button
                         type="button"
                         class="news-photo-trigger group block aspect-video w-full overflow-hidden rounded-lg !border-slate-200 !bg-slate-50 !p-1 shadow-sm focus:outline-none focus-visible:ring-4 focus-visible:ring-emerald-400"
-                        data-photo-src="{{ '/storage/'.ltrim($photo->path_file, '/') }}"
+                        data-photo-src="{{ asset('storage/'.ltrim($photo->path_file, '/')) }}"
                         data-photo-alt="Foto berita {{ $berita->judul }} {{ $loop->iteration }}"
                         data-photo-caption="{{ $berita->judul }}"
                         data-photo-index="{{ $loop->index }}"
                         aria-label="Perbesar foto berita {{ $berita->judul }} {{ $loop->iteration }}"
                     >
-                        <img src="{{ '/storage/'.ltrim($photo->path_file, '/') }}" alt="" loading="lazy" class="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]">
+                        <img src="{{ asset('storage/'.ltrim($photo->path_file, '/')) }}" alt="" loading="lazy" class="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]">
                     </button>
                 @endforeach
                 @if ($photos->isEmpty())
