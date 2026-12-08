@@ -2,6 +2,11 @@
 
 Seluruh perubahan penting pada proyek ini dicatat dalam berkas ini mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/).
 
+## [1.0.2] - 2026-12-08
+
+### Diperbaiki
+- Perbaikan: Menyesuaikan `fitBounds` dan `invalidateSize` pada peta publik `resident-map.blade.php` agar seluruh poligon batas wilayah tampil utuh saat loading awal.
+
 ## [1.0.1] - 2026-12-08
 
 ### Diperbaiki

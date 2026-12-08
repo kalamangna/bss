@@ -382,7 +382,7 @@
                     },
                 }).addTo(map);
                 const bounds = boundaryLayer.getBounds();
-                if (bounds.isValid()) map.fitBounds(bounds, { padding: [28, 28], maxZoom: level === 'rt' ? 18 : level === 'rw' ? 17 : 16 });
+                if (bounds.isValid()) map.fitBounds(bounds, { padding: [28, 28], maxZoom: level === 'rt' ? 18 : level === 'rw' ? 17 : 15, animate: false });
                 boundaryStatus.textContent = `${features.length.toLocaleString('id-ID')} batas RT lokal ditampilkan.`;
             };
             fetch(@json(asset('data/bongki-rt-boundaries.geojson')))
@@ -467,11 +467,12 @@
             categoryFilter.addEventListener('change', applyFilters);
             searchInput.addEventListener('input', applyFilters);
             updateDrilldown();
-            const locatedPoints = points.filter((point) => point.latitude !== null && point.longitude !== null);
-            if (locatedPoints.length) {
-                map.fitBounds(L.latLngBounds(locatedPoints.map((point) => [point.latitude, point.longitude])), { padding: [30, 30], maxZoom: 17 });
-            }
-            window.setTimeout(() => map.invalidateSize(), 100);
+            window.setTimeout(() => {
+                map.invalidateSize();
+                if (boundaryLayer && boundaryLayer.getBounds().isValid()) {
+                    map.fitBounds(boundaryLayer.getBounds(), { padding: [28, 28], maxZoom: 15, animate: false });
+                }
+            }, 150);
         });
     </script>
 </section>
