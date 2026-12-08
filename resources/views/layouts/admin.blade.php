@@ -63,8 +63,15 @@
         }
 
         #sidebar {
+            view-transition-name: sidebar;
             transition-duration: var(--bss-motion-duration);
             transition-timing-function: var(--bss-motion-ease);
+        }
+
+        ::view-transition-old(sidebar),
+        ::view-transition-new(sidebar) {
+            animation: none;
+            mix-blend-mode: normal;
         }
 
         @media (min-width: 1024px) {
@@ -4008,7 +4015,7 @@
     <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 flex w-[256px] -translate-x-full flex-col border-r border-[#173655] bg-[#0b2342] transition-transform duration-200 lg:translate-x-0">
         <div class="sidebar-brand flex h-[68px] shrink-0 items-center gap-2 border-b border-[#173655] px-3">
             <div class="sidebar-brand-logo flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/20 bg-white/10">
-                <img src="{{ asset('images/logo-bss-bongki.png') }}" alt="Logo BSS Bongki" class="h-8 w-8 rounded-lg object-contain">
+                <img src="{{ asset('images/logo-bss-bongki.png') }}" alt="Logo BSS Bongki" width="32" height="32" decoding="sync" fetchpriority="high" class="h-8 w-8 rounded-lg object-contain">
             </div>
             <div class="sidebar-brand-copy min-w-0 flex-1">
                 <p class="text-[15px] font-extrabold tracking-[0.12em] text-white">BSS Bongki</p>

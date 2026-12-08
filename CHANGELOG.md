@@ -2,6 +2,11 @@
 
 Seluruh perubahan penting pada proyek ini dicatat dalam berkas ini mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/).
 
+## [1.0.4] - 2026-12-08
+
+### Diperbaiki
+- Perbaikan: Menambahkan `view-transition-name: sidebar` tanpa animasi transisi dan decoding sinkron pada logo sidebar di `admin.blade.php` agar logo tidak berkedip saat navigasi halaman admin.
+
 ## [1.0.3] - 2026-12-08
 
 ### Diperbaiki
