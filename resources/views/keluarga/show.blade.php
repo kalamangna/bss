@@ -126,7 +126,7 @@
                                         <div class="flex items-center justify-center gap-3">
                                             <a href="{{ route('penduduk.show', $penduduk) }}" class="font-semibold text-teal-700 hover:text-teal-900">Lihat detail</a>
                                             @if (! $keluarga->status_aktif)
-                                                <form action="{{ route('penduduk.destroy', $penduduk) }}" method="POST" onsubmit="return confirm('Hapus permanen data penduduk ini?')">
+                                                <form action="{{ route('penduduk.destroy', $penduduk) }}" method="POST" data-confirm="Hapus data penduduk ini secara permanen? Data tidak dapat dikembalikan.">
                                                     @csrf
                                                     @method('DELETE')
                                                     <button type="submit" class="delete-toggle inline-flex h-8 w-8 items-center justify-center rounded-lg" title="Hapus permanen penduduk" aria-label="Hapus permanen penduduk">

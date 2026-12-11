@@ -28,7 +28,7 @@ class PublicLayananController extends Controller
         ],
         'keterangan-kematian' => [
             'identity' => 'KTP pelapor',
-            'family_card' => 'Kartu Keluarga almarhum/almarhumah',
+            'family_card' => 'Kartu Keluarga almarhum atau almarhumah',
             'supporting' => 'Surat keterangan kematian dari rumah sakit/pihak berwenang',
         ],
         'tidak-mampu' => [
@@ -59,8 +59,8 @@ class PublicLayananController extends Controller
             ['name' => 'lama_tinggal', 'label' => 'Lama tinggal', 'type' => 'text', 'required' => true, 'max' => 100],
         ],
         'keterangan-kematian' => [
-            ['name' => 'nama_almarhum', 'label' => 'Nama almarhum/almarhumah', 'type' => 'text', 'required' => true, 'max' => 150],
-            ['name' => 'hubungan_pelapor', 'label' => 'Hubungan pelapor dengan almarhum/almarhumah', 'type' => 'text', 'required' => true, 'max' => 100],
+            ['name' => 'nama_almarhum', 'label' => 'Nama almarhum atau almarhumah', 'type' => 'text', 'required' => true, 'max' => 150],
+            ['name' => 'hubungan_pelapor', 'label' => 'Hubungan pelapor dengan almarhum atau almarhumah', 'type' => 'text', 'required' => true, 'max' => 100],
             ['name' => 'hari_meninggal', 'label' => 'Hari meninggal', 'type' => 'text', 'required' => true, 'max' => 30],
             ['name' => 'tanggal_meninggal', 'label' => 'Tanggal meninggal', 'type' => 'date', 'required' => true],
             ['name' => 'jam_meninggal', 'label' => 'Jam meninggal', 'type' => 'time', 'required' => false],
@@ -117,10 +117,13 @@ class PublicLayananController extends Controller
 
         $validated = $request->validate([
             'nik' => ['required', 'regex:/^[0-9]{16}$/D'],
+            'tanggal_lahir' => ['required', 'date_format:Y-m-d'],
         ]);
 
+        // Tanggal lahir menjadi faktor kedua agar NIK tidak bisa ditebak untuk membaca data warga.
         $penduduk = Penduduk::query()
             ->where('nik', $validated['nik'])
+            ->whereDate('tanggal_lahir', $validated['tanggal_lahir'])
             ->where('status_aktif', true)
             ->whereHas('keluarga', fn ($query) => $query->where('status_aktif', true))
             ->with([

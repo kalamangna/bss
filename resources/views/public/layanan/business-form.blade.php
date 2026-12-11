@@ -49,12 +49,13 @@
                 </fieldset>
 
                 <div class="my-5 border-t border-slate-100"></div>
-                <p class="text-sm leading-6 text-slate-500" data-resident-instructions>Masukkan NIK Anda untuk kami periksa di database kependudukan.</p>
+                <p class="text-sm leading-6 text-slate-500" data-resident-instructions>Masukkan NIK dan tanggal lahir Anda untuk kami periksa di database kependudukan.</p>
 
                 <div class="mt-4" data-nik-panel @if (old('warga_kelurahan', '1') !== '1') hidden @endif>
                     <label for="nik_pemohon" class="mb-1.5 block text-sm font-semibold text-[#17365d]">NIK <span class="text-rose-600">*</span></label>
                     <div class="flex flex-col gap-2 sm:flex-row">
                         <input id="nik_pemohon" name="nik_pemohon" value="{{ old('nik_pemohon') }}" required inputmode="numeric" pattern="[0-9]{16}" minlength="16" maxlength="16" autocomplete="off" placeholder="Masukkan NIK" data-nik-input class="min-w-0 flex-1 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-800 shadow-sm focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20">
+                        <input id="lookup_tanggal_lahir" type="date" required aria-label="Tanggal lahir" data-birth-input class="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-800 shadow-sm focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20">
                         <button type="button" data-lookup-button class="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-[#009f72] px-5 py-3 text-sm font-extrabold text-white shadow-sm transition hover:bg-[#00855f] focus:outline-none focus:ring-4 focus:ring-emerald-700/20">
                             <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="8.8" cy="8.8" r="5.8" stroke="currentColor" stroke-width="2"/><path d="m13.2 13.2 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
                             <span data-lookup-label>Cari NIK</span>
@@ -144,7 +145,7 @@
                         @error('pekerjaan') <p class="mt-1 text-xs font-medium text-rose-700">{{ $message }}</p> @enderror
                     </div>
                     <div class="sm:col-span-2">
-                        <label for="alamat_pemohon_manual" class="mb-1.5 block text-xs font-semibold text-[#17365d]">Alamat Lengkap (Sertakan Desa/Kel, Kec, Kab) <span class="text-rose-600">*</span></label>
+                        <label for="alamat_pemohon_manual" class="mb-1.5 block text-xs font-semibold text-[#17365d]">Alamat Lengkap, termasuk Desa atau Kelurahan, Kecamatan, dan Kabupaten <span class="text-rose-600">*</span></label>
                         <textarea id="alamat_pemohon_manual" name="alamat_pemohon" rows="3" required maxlength="1000" autocomplete="street-address" placeholder="Masukkan Alamat" data-outside-identity-field class="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs text-slate-800 shadow-sm focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20">{{ old('alamat_pemohon') }}</textarea>
                         @error('alamat_pemohon') <p class="mt-1 text-xs font-medium text-rose-700">{{ $message }}</p> @enderror
                     </div>
@@ -311,6 +312,7 @@
         const nikPanel = form.querySelector('[data-nik-panel]');
         const outsidePanel = form.querySelector('[data-outside-panel]');
         const nikInput = form.querySelector('[data-nik-input]');
+        const birthInput = form.querySelector('[data-birth-input]');
         const outsideIdentityFields = Array.from(form.querySelectorAll('[data-outside-identity-field]'));
         const residentApplicantFields = Array.from(form.querySelectorAll('[data-resident-applicant-fields]'));
         const lookupButton = form.querySelector('[data-lookup-button]');
@@ -351,11 +353,13 @@
             lookupMessage.textContent = '';
             lookupMessage.className = 'mt-2 text-sm';
             const isResident = value === '1';
-            residentInstructions.textContent = 'Masukkan NIK Anda untuk kami periksa di database kependudukan.';
+            residentInstructions.textContent = 'Masukkan NIK dan tanggal lahir Anda untuk kami periksa di database kependudukan.';
             residentInstructions.hidden = !isResident;
             nikPanel.hidden = !isResident;
             nikInput.disabled = !isResident;
             nikInput.required = isResident;
+            birthInput.disabled = !isResident;
+            birthInput.required = isResident;
             outsidePanel.hidden = isResident;
             outsideIdentityFields.forEach((field) => {
                 field.disabled = isResident;
@@ -442,7 +446,7 @@
         }
 
         const searchNik = async () => {
-            if (!nikInput.reportValidity()) return;
+            if (!nikInput.reportValidity() || !birthInput.reportValidity()) return;
 
             const requestedNik = nikInput.value.trim();
             const sequence = ++lookupSequence;
@@ -463,7 +467,7 @@
                         'Content-Type': 'application/json',
                         'X-CSRF-TOKEN': form.querySelector('input[name="_token"]').value,
                     },
-                    body: JSON.stringify({ nik: requestedNik }),
+                    body: JSON.stringify({ nik: requestedNik, tanggal_lahir: birthInput.value }),
                 });
                 const result = await response.json();
 
@@ -472,13 +476,13 @@
                 if (!response.ok) {
                     lookupMessage.textContent = response.status === 429
                         ? 'Terlalu banyak pemeriksaan. Tunggu sebentar lalu coba kembali.'
-                        : (result.errors?.nik?.[0] ?? 'NIK belum dapat diperiksa. Periksa kembali lalu coba lagi.');
+                        : (result.errors?.nik?.[0] ?? 'NIK atau tanggal lahir belum dapat diperiksa. Periksa kembali lalu coba lagi.');
                     lookupMessage.classList.add('text-rose-700');
                     return;
                 }
 
                 if (!result.found) {
-                    lookupMessage.textContent = 'NIK tidak ditemukan sebagai penduduk aktif Bongki. Periksa NIK atau pilih Penduduk Luar Bongki jika sesuai.';
+                    lookupMessage.textContent = 'NIK dan tanggal lahir tidak cocok dengan penduduk aktif Bongki. Periksa data atau pilih Penduduk Luar Bongki jika sesuai.';
                     lookupMessage.classList.add('text-rose-700');
                     return;
                 }
@@ -538,6 +542,7 @@
                 searchNik();
             }
         });
+        birthInput.addEventListener('input', () => nikInput.dispatchEvent(new Event('input')));
         nikInput.addEventListener('input', () => {
             lookupSequence++;
             clearUnchangedApplicantAutofill();

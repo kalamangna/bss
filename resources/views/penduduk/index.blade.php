@@ -142,7 +142,7 @@
                                                 <button type="submit" class="penduduk-primary-action w-full rounded-lg px-3 py-2 text-xs font-semibold">Simpan perubahan</button>
                                             </form>
                                         @if (! $item->keluarga->status_aktif)
-                                            <form action="{{ route('penduduk.destroy', $item) }}" method="POST" onsubmit="return confirm('Hapus permanen data penduduk ini?')">
+                                            <form action="{{ route('penduduk.destroy', $item) }}" method="POST" data-confirm="Hapus data penduduk ini secara permanen? Data tidak dapat dikembalikan.">
                                                 @csrf
                                                 @method('DELETE')
                                                 <button type="submit" class="delete-toggle inline-flex h-9 w-9 items-center justify-center rounded-xl" title="Hapus permanen penduduk" aria-label="Hapus permanen penduduk">

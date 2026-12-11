@@ -49,7 +49,7 @@
             @csrf
             @method('PUT')
             <input type="hidden" name="search" value="{{ $search }}">
-            <label class="block text-sm font-medium"><span data-health-status-label data-default-label="Status kesehatan" data-baby-label="Status kesehatan bayi/balita" data-elderly-label="Kondisi kesehatan lansia">Status kesehatan</span>
+            <label class="block text-sm font-medium"><span data-health-status-label data-default-label="Status kesehatan" data-baby-label="Status kesehatan bayi dan balita" data-elderly-label="Kondisi kesehatan lansia">Status kesehatan</span>
                 <select name="status_kesehatan" class="mt-1 block w-full border-slate-300 px-3 py-2">
                     <option value="">Pilih status kesehatan</option>
                     @foreach ($healthEditOptions['status_kesehatan'] as $value => $label)

@@ -2,6 +2,19 @@
 
 Seluruh perubahan penting pada proyek ini dicatat dalam berkas ini mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/).
 
+## [1.0.6] - 2026-12-11
+
+### Diperbaiki
+- Perbaikan: Cek NIK pada pengajuan Keterangan Usaha kini mewajibkan tanggal lahir yang cocok, sehingga data warga tidak bisa dibaca hanya dengan menebak NIK.
+- Perbaikan: Impor ulang data keluarga dan penduduk tidak lagi menimpa `status_verifikasi` dan `status_aktif` pada data yang sudah ada.
+- Perbaikan: Pesan galat internal saat impor baris gagal tidak lagi disimpan apa adanya; detailnya dicatat ke log aplikasi.
+- Perbaikan: Tombol submit pada form non-GET dinonaktifkan saat diproses agar data tidak tersimpan ganda.
+- Perbaikan: Konfirmasi hapus, nonaktifkan, dan impor pada 16 form admin memakai dialog aplikasi menggantikan `confirm()` bawaan browser, dengan penjelasan dampak pada pesan.
+- Perbaikan: Tombol keluar di sidebar bertuliskan `Logout`; label bergaris miring seperti `Bayi/Balita` dan `BPJS/JKN` diganti kata hubung.
+
+### Diubah
+- Pengujian: Penyesuaian asersi teks pada pengujian pengajuan layanan, kesehatan, dan otorisasi mengikuti label baru.
+
 ## [1.0.5] - 2026-12-08
 
 ### Diperbaiki

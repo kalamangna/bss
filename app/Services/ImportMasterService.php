@@ -22,6 +22,7 @@ class ImportMasterService
         foreach ($batch->rows()->orderBy('row_number')->get() as $row) {
             if (! in_array($row->status, ['CREATE', 'UPDATE'], true)) {
                 $result['skipped']++;
+
                 continue;
             }
 
@@ -30,7 +31,7 @@ class ImportMasterService
                 $row->update(['status' => 'IMPORTED', 'error_code' => null, 'error_field' => null, 'error_value' => null, 'error_message' => null, 'processed_at' => now()]);
                 $result['imported']++;
             } catch (Throwable $exception) {
-                $row->update(['status' => 'ERROR', 'error_code' => 'IMPORT_COMMIT_FAILED', 'error_field' => null, 'error_value' => null, 'error_message' => $exception->getMessage(), 'processed_at' => now()]);
+                $row->update(['status' => 'ERROR', 'error_code' => 'IMPORT_COMMIT_FAILED', 'error_field' => null, 'error_value' => null, 'error_message' => $this->safeMessage($exception), 'processed_at' => now()]);
                 $result['failed']++;
             }
         }
@@ -42,6 +43,18 @@ class ImportMasterService
         ])->save();
 
         return $result;
+    }
+
+    // Hanya RuntimeException buatan sendiri yang aman ditampilkan; galat lain dapat memuat SQL atau path server.
+    private function safeMessage(Throwable $exception): string
+    {
+        if ($exception::class === RuntimeException::class) {
+            return $exception->getMessage();
+        }
+
+        report($exception);
+
+        return 'Baris gagal diimpor. Periksa log aplikasi untuk detail galat.';
     }
 
     private function commitRow(ImportRow $row): void
@@ -80,8 +93,6 @@ class ImportMasterService
             'wilayah_id' => $wilayah?->id,
             'source_import_row_id' => $row->id,
             'jumlah_anggota' => $this->numberValue($this->value($data, 'jumlah_anggota')),
-            'status_aktif' => true,
-            'status_verifikasi' => 'MENUNGGU_VERIFIKASI',
         ], fn ($value) => $value !== null && $value !== '');
 
         if (! $family && ! ($familyData['nama_kepala_keluarga'] ?? null)) {
@@ -92,7 +103,8 @@ class ImportMasterService
             $family->fill($familyData);
             $family->save();
         } else {
-            $family = Keluarga::query()->create($familyData);
+            // Status awal hanya untuk data baru agar impor ulang tidak membatalkan verifikasi.
+            $family = Keluarga::query()->create($familyData + ['status_aktif' => true, 'status_verifikasi' => 'MENUNGGU_VERIFIKASI']);
         }
 
         foreach ($members as $member) {
@@ -118,8 +130,6 @@ class ImportMasterService
                 'jenis_disabilitas' => $member['jenis_disabilitas'],
                 'memiliki_bpjs' => $this->booleanValue($member['memiliki_bpjs']),
                 'tinggal_bersama' => $this->booleanValue($member['tinggal_bersama']) ?? true,
-                'status_aktif' => true,
-                'status_verifikasi' => 'MENUNGGU_VERIFIKASI',
             ], fn ($value) => $value !== null && $value !== '');
 
             $resident = Penduduk::query()->firstWhere('nik', $member['nik']);
@@ -131,7 +141,7 @@ class ImportMasterService
                 $resident->fill($residentData);
                 $resident->save();
             } else {
-                Penduduk::query()->create($residentData);
+                Penduduk::query()->create($residentData + ['status_aktif' => true, 'status_verifikasi' => 'MENUNGGU_VERIFIKASI']);
             }
         }
 
@@ -169,33 +179,33 @@ class ImportMasterService
         }
 
         for ($index = 1; $index <= 11; $index++) {
-            $suffix = $index === 1 ? '' : '_' . $index;
-            $nik = $this->value($data, 'nik' . $suffix);
-            $name = $this->value($data, 'nama_lengkap' . $suffix);
+            $suffix = $index === 1 ? '' : '_'.$index;
+            $nik = $this->value($data, 'nik'.$suffix);
+            $name = $this->value($data, 'nama_lengkap'.$suffix);
             if (! $nik && ! $name) {
                 continue;
             }
-            $relationship = $this->value($data, 'hubungan_keluarga' . $suffix);
+            $relationship = $this->value($data, 'hubungan_keluarga'.$suffix);
             $member = [
                 'nik' => $nik,
                 'nama_lengkap' => $name,
-                'kewarganegaraan' => $this->value($data, 'kewarganegaraan' . $suffix),
-                'nama_ayah' => $this->value($data, 'nama_ayah' . $suffix),
-                'nama_ibu' => $this->value($data, 'nama_ibu' . $suffix),
+                'kewarganegaraan' => $this->value($data, 'kewarganegaraan'.$suffix),
+                'nama_ayah' => $this->value($data, 'nama_ayah'.$suffix),
+                'nama_ibu' => $this->value($data, 'nama_ibu'.$suffix),
                 'hubungan_keluarga' => $relationship ?: ($index === 1 ? 'Kepala Keluarga' : null),
-                'jenis_kelamin' => $this->value($data, 'jenis_kelamin' . $suffix),
-                'tempat_lahir' => $this->value($data, 'tempat_lahir' . $suffix),
-                'tanggal_lahir' => $this->value($data, 'tanggal_lahir' . $suffix),
-                'agama' => $this->value($data, 'agama' . $suffix),
-                'status_perkawinan' => $this->value($data, 'status_perkawinan' . $suffix),
-                'pendidikan_terakhir' => $this->value($data, 'pendidikan_terakhir' . $suffix),
-                'status_pendidikan' => $this->value($data, 'status_pendidikan' . $suffix),
-                'pekerjaan_utama' => $this->value($data, 'pekerjaan_utama' . $suffix),
-                'status_pekerjaan' => $this->value($data, 'status_pekerjaan' . $suffix),
-                'disabilitas' => $this->value($data, 'disabilitas' . $suffix),
-                'jenis_disabilitas' => $this->value($data, 'jenis_disabilitas' . $suffix),
-                'memiliki_bpjs' => $this->value($data, 'memiliki_bpjs' . $suffix),
-                'tinggal_bersama' => $this->value($data, 'tinggal_bersama' . $suffix),
+                'jenis_kelamin' => $this->value($data, 'jenis_kelamin'.$suffix),
+                'tempat_lahir' => $this->value($data, 'tempat_lahir'.$suffix),
+                'tanggal_lahir' => $this->value($data, 'tanggal_lahir'.$suffix),
+                'agama' => $this->value($data, 'agama'.$suffix),
+                'status_perkawinan' => $this->value($data, 'status_perkawinan'.$suffix),
+                'pendidikan_terakhir' => $this->value($data, 'pendidikan_terakhir'.$suffix),
+                'status_pendidikan' => $this->value($data, 'status_pendidikan'.$suffix),
+                'pekerjaan_utama' => $this->value($data, 'pekerjaan_utama'.$suffix),
+                'status_pekerjaan' => $this->value($data, 'status_pekerjaan'.$suffix),
+                'disabilitas' => $this->value($data, 'disabilitas'.$suffix),
+                'jenis_disabilitas' => $this->value($data, 'jenis_disabilitas'.$suffix),
+                'memiliki_bpjs' => $this->value($data, 'memiliki_bpjs'.$suffix),
+                'tinggal_bersama' => $this->value($data, 'tinggal_bersama'.$suffix),
             ];
             if (! $headNik || $nik !== $headNik) {
                 $members[] = $member;
@@ -223,6 +233,7 @@ class ImportMasterService
         $lingkungan = $this->value($data, 'lingkungan');
         $rw = $this->value($data, 'rw');
         $rt = $this->value($data, 'rt');
+
         return $lingkungan && $rw && $rt
             ? Wilayah::query()->where('lingkungan', $lingkungan)->where('rw', $rw)->where('rt', $rt)->first()
             : null;
@@ -231,12 +242,14 @@ class ImportMasterService
     private function value(array $data, string $key): mixed
     {
         $value = $data[$key] ?? null;
+
         return is_string($value) ? trim($value) : $value;
     }
 
     private function isHead(array $data, string $nik): bool
     {
         $relationship = strtolower((string) $this->value($data, 'hubungan_keluarga'));
+
         return $nik === $this->value($data, 'nik_kepala_keluarga') || str_contains($relationship, 'kepala');
     }
 
@@ -248,6 +261,7 @@ class ImportMasterService
         if (is_numeric($value) && (float) $value > 1) {
             return ExcelDate::excelToDateTimeObject((float) $value)->format('Y-m-d');
         }
+
         return Carbon::parse($value)->format('Y-m-d');
     }
 
@@ -257,6 +271,7 @@ class ImportMasterService
             return null;
         }
         $digits = preg_replace('/[^0-9.]/', '', (string) $value);
+
         return $digits === '' ? null : $digits;
     }
 
@@ -265,6 +280,7 @@ class ImportMasterService
         if ($value === null || $value === '') {
             return null;
         }
+
         return in_array(strtolower((string) $value), ['1', 'ya', 'yes', 'true', 'aktif'], true);
     }
 }

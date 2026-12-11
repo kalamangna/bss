@@ -152,7 +152,7 @@
                 </label>
                 <label class="flex items-center gap-3 text-sm font-medium md:col-span-2">
                     <input type="checkbox" name="memiliki_bpjs" value="1" @checked(old('memiliki_bpjs'))>
-                    Memiliki BPJS/JKN
+                    Memiliki BPJS Kesehatan
                 </label>
                 <label class="flex items-center gap-3 text-sm font-medium md:col-span-2">
                     <input type="checkbox" name="tinggal_bersama" value="1" @checked(old('tinggal_bersama'))>

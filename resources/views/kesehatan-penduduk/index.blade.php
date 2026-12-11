@@ -101,7 +101,7 @@
                 <p id="health-resident-search-status" role="status" aria-live="polite" class="mt-1 text-xs text-slate-500">Ketik minimal 2 karakter untuk mencari nama atau NIK.</p>
                 <button type="button" data-clear-resident class="{{ $selectedPenduduk ? '' : 'hidden ' }}mt-2 rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-700">Ganti penduduk</button>
             </div>
-            <label class="block text-sm font-medium"><span data-health-status-label data-default-label="Status kesehatan" data-baby-label="Status kesehatan bayi/balita" data-elderly-label="Kondisi kesehatan lansia">Status kesehatan</span>
+            <label class="block text-sm font-medium"><span data-health-status-label data-default-label="Status kesehatan" data-baby-label="Status kesehatan bayi dan balita" data-elderly-label="Kondisi kesehatan lansia">Status kesehatan</span>
                 <select name="status_kesehatan" class="mt-1 block w-full border-slate-300 px-3 py-2">
                     <option value="">Pilih status kesehatan</option>
                     @foreach (config('health.status_kesehatan') as $value => $label)

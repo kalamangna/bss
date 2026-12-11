@@ -116,7 +116,7 @@
                 <label class="block text-sm font-medium">Jenis disabilitas
                     <select id="keluarga-jenis-disabilitas-kepala" name="jenis_disabilitas_kepala" class="mt-1 block w-full border-slate-300 px-3 py-2" @disabled(! old('disabilitas_kepala'))><option value="">Pilih jenis</option>@foreach (config('disability.types') as $jenisDisabilitas)<option value="{{ $jenisDisabilitas }}" @selected(old('jenis_disabilitas_kepala') === $jenisDisabilitas)>{{ $jenisDisabilitas }}</option>@endforeach</select>
                 </label>
-                <label class="flex items-center gap-3 text-sm font-medium"><input type="checkbox" name="memiliki_bpjs_kepala" value="1" @checked(old('memiliki_bpjs_kepala'))> Memiliki BPJS/JKN</label>
+                <label class="flex items-center gap-3 text-sm font-medium"><input type="checkbox" name="memiliki_bpjs_kepala" value="1" @checked(old('memiliki_bpjs_kepala'))> Memiliki BPJS Kesehatan</label>
                 <label class="flex items-center gap-3 text-sm font-medium"><input type="checkbox" name="tinggal_bersama_kepala" value="1" @checked(old('tinggal_bersama_kepala', true))> Tinggal bersama</label>
                 <label class="block text-sm font-medium md:col-span-2">
                     Kisaran penghasilan kepala

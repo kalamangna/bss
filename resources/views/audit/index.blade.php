@@ -20,7 +20,7 @@
                         <th class="px-6 py-3 text-center">Waktu</th>
                         <th class="px-6 py-3 text-center">User</th>
                         <th class="px-6 py-3 text-center">Aksi</th>
-                        <th class="px-6 py-3 text-center">Tabel/Record</th>
+                        <th class="px-6 py-3 text-center">Tabel dan Data</th>
                         <th class="px-6 py-3 text-center">Perubahan</th>
                         <th class="px-6 py-3 text-center">Request</th>
                     </tr>

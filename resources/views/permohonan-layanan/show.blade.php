@@ -182,7 +182,7 @@
                                 <a href="{{ route('permohonan-layanan.edit', $permohonan) }}" class="block w-full rounded-lg bg-amber-500 px-3 py-2 text-[11px] font-bold text-white hover:bg-amber-600">Edit Permohonan</a>
                             @endif
                             @if ($canDelete)
-                                <form action="{{ route('permohonan-layanan.destroy', $permohonan) }}" method="POST" onsubmit="return confirm('Hapus permohonan {{ $permohonan->nomor_permohonan }} beserta file dokumennya? Tindakan ini tidak dapat dibatalkan.');">
+                                <form action="{{ route('permohonan-layanan.destroy', $permohonan) }}" method="POST" data-confirm="Hapus permohonan {{ $permohonan->nomor_permohonan }} beserta file dokumennya? Tindakan ini tidak dapat dibatalkan.">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="w-full rounded-lg border border-rose-200 bg-white px-3 py-2 text-[11px] font-bold text-rose-700 hover:bg-rose-50">Hapus Permohonan</button>

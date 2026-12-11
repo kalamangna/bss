@@ -62,7 +62,7 @@
                                         <a href="{{ route('admin.berita.edit', $berita) }}" title="Edit" aria-label="Edit {{ $berita->judul }}" class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-amber-50 text-amber-700 hover:bg-amber-100">
                                             <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m12 4 4 4M3 17l3.5-.7L16 6.8 13.2 4 4.7 12.5 4 16Z"/></svg>
                                         </a>
-                                        <form action="{{ route('admin.berita.destroy', $berita) }}" method="POST" onsubmit="return confirm('Hapus berita ini?')">
+                                        <form action="{{ route('admin.berita.destroy', $berita) }}" method="POST" data-confirm="Hapus berita ini? Foto berita ikut terhapus.">
                                             @csrf
                                             @method('DELETE')
                                             <button type="submit" title="Hapus" aria-label="Hapus {{ $berita->judul }}" class="galeri-action-delete inline-flex h-8 w-8 items-center justify-center rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-100">

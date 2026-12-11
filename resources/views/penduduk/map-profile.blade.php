@@ -46,7 +46,7 @@
                     <div><dt>No. KK</dt><dd>{{ $canViewFullNik || $noKk === '-' ? $noKk : substr($noKk, 0, 4).'********'.substr($noKk, -4) }}</dd></div>
                     <div><dt>Nama lengkap</dt><dd>{{ $penduduk->nama_lengkap ?: '-' }}</dd></div>
                     <div><dt>Jenis kelamin</dt><dd>{{ $penduduk->jenis_kelamin ?: '-' }}</dd></div>
-                    <div><dt>Tempat/tanggal lahir</dt><dd>{{ $penduduk->tempat_lahir ?: '-' }}{{ $penduduk->tanggal_lahir ? ', '.$penduduk->tanggal_lahir->format('d-m-Y') : '' }}</dd></div>
+                    <div><dt>Tempat dan tanggal lahir</dt><dd>{{ $penduduk->tempat_lahir ?: '-' }}{{ $penduduk->tanggal_lahir ? ', '.$penduduk->tanggal_lahir->format('d-m-Y') : '' }}</dd></div>
                     <div><dt>Umur</dt><dd>{{ $penduduk->usiaLabel() ?: '-' }}</dd></div>
                     <div><dt>Status perkawinan</dt><dd>{{ $penduduk->status_perkawinan ?: '-' }}</dd></div>
                     <div><dt>Agama</dt><dd>{{ $penduduk->agama ?: '-' }}</dd></div>

@@ -98,3 +98,61 @@ document.querySelectorAll('input[name], textarea[name], select[name]').forEach((
 		field.setAttribute('placeholder', field.getAttribute('placeholder') || example);
 	}
 });
+
+// Dialog konfirmasi menggantikan confirm() bawaan browser; form memakai atribut data-confirm.
+const confirmDialog = document.getElementById('confirm-dialog');
+const confirmedForms = new WeakSet();
+
+const confirmActionLabel = (message) => {
+	const labels = [['Hapus', 'Hapus Data'], ['Nonaktifkan', 'Nonaktifkan Data'], ['Aktifkan', 'Aktifkan Data'], ['Impor', 'Impor Data']];
+	return labels.find(([prefix]) => message.startsWith(prefix))?.[1] ?? 'Konfirmasi Tindakan';
+};
+
+document.addEventListener('submit', (event) => {
+	const form = event.target;
+
+	if (!(form instanceof HTMLFormElement) || event.defaultPrevented || form.method === 'get' || form.method === 'dialog') {
+		return;
+	}
+
+	if (form.dataset.confirm && confirmDialog && !confirmedForms.has(form)) {
+		event.preventDefault();
+		const submitter = event.submitter;
+		confirmDialog.querySelector('#confirm-dialog-message').textContent = form.dataset.confirm;
+		confirmDialog.querySelector('#confirm-dialog-action').textContent = confirmActionLabel(form.dataset.confirm);
+		confirmDialog.returnValue = '';
+		confirmDialog.addEventListener('close', () => {
+			if (confirmDialog.returnValue === 'confirm') {
+				confirmedForms.add(form);
+				form.requestSubmit(submitter);
+			}
+		}, { once: true });
+		confirmDialog.showModal();
+		return;
+	}
+
+	// Penguncian ditunda agar nilai tombol submit tetap terkirim bersama form.
+	setTimeout(() => {
+		form.querySelectorAll('button[type="submit"], button:not([type])').forEach((button) => {
+			button.disabled = true;
+			button.setAttribute('aria-busy', 'true');
+			if (button.children.length === 0 && button.dataset.originalText === undefined) {
+				button.dataset.originalText = button.textContent;
+				button.textContent = 'Memproses...';
+			}
+		});
+	}, 0);
+});
+
+// Halaman dari cache tombol Kembali harus bisa dikirim ulang.
+window.addEventListener('pageshow', (event) => {
+	if (!event.persisted) return;
+	document.querySelectorAll('button[aria-busy="true"]').forEach((button) => {
+		button.disabled = false;
+		button.removeAttribute('aria-busy');
+		if (button.dataset.originalText !== undefined) {
+			button.textContent = button.dataset.originalText;
+			delete button.dataset.originalText;
+		}
+	});
+});

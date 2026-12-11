@@ -47,7 +47,7 @@
                 <h2 class="mt-2 text-xl font-semibold text-slate-900">Kondisi keluarga</h2>
             </div>
             <dl class="grid gap-4 sm:grid-cols-2">
-                <div><dt class="text-xs font-semibold uppercase tracking-wide text-slate-500">Jumlah bayi/balita</dt><dd class="mt-1 font-medium text-slate-800">{{ $kesehatan->bayi_balita_count }}</dd></div>
+                <div><dt class="text-xs font-semibold uppercase tracking-wide text-slate-500">Jumlah bayi dan balita</dt><dd class="mt-1 font-medium text-slate-800">{{ $kesehatan->bayi_balita_count }}</dd></div>
                 <div><dt class="text-xs font-semibold uppercase tracking-wide text-slate-500">Terdata Posyandu</dt><dd class="mt-1 font-medium text-slate-800">{{ $kesehatan->terdata_posyandu ? 'Ya' : 'Tidak' }}</dd></div>
                 <div><dt class="text-xs font-semibold uppercase tracking-wide text-slate-500">Rutin Posyandu</dt><dd class="mt-1 font-medium text-slate-800">{{ $kesehatan->rutin_posyandu ? 'Ya' : 'Tidak' }}</dd></div>
                 <div><dt class="text-xs font-semibold uppercase tracking-wide text-slate-500">Jumlah ibu hamil</dt><dd class="mt-1 font-medium text-slate-800">{{ $kesehatan->ibu_hamil_count }}</dd></div>
@@ -102,7 +102,7 @@
                             <td class="px-6 py-4 text-left">
                                 <dl class="grid gap-x-5 gap-y-2 sm:grid-cols-2">
                                     @if ($followup['record']->kategori_khusus === 'BAYI_BALITA')
-                                        <div><dt class="text-xs text-slate-500">Status kesehatan bayi/balita</dt><dd class="font-medium">{{ config('health.status_kesehatan.'.$followup['record']->status_kesehatan, $followup['record']->status_kesehatan ?: 'Belum dicatat') }}</dd></div>
+                                        <div><dt class="text-xs text-slate-500">Status kesehatan bayi dan balita</dt><dd class="font-medium">{{ config('health.status_kesehatan.'.$followup['record']->status_kesehatan, $followup['record']->status_kesehatan ?: 'Belum dicatat') }}</dd></div>
                                         <div><dt class="text-xs text-slate-500">Indikasi stunting</dt><dd class="font-medium">{{ $followup['record']->indikasi_stunting ? 'Ya' : 'Tidak' }}</dd></div>
                                     @elseif ($followup['record']->kategori_khusus === 'IBU_HAMIL')
                                         <div><dt class="text-xs text-slate-500">Status kehamilan</dt><dd class="font-medium">{{ config('health.status_kehamilan.'.$followup['record']->status_kehamilan, $followup['record']->status_kehamilan ?: '-') }}</dd></div>

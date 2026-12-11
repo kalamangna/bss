@@ -127,7 +127,7 @@
                                                 </label>
                                                 <button type="submit" class="edit-submit">Simpan</button>
                                             </form>
-                                            <form action="{{ route('wilayah.destroy', $item) }}" method="POST" class="inline-block" onsubmit="return confirm('Hapus wilayah ini?')">
+                                            <form action="{{ route('wilayah.destroy', $item) }}" method="POST" class="inline-block" data-confirm="Hapus wilayah ini? Data keluarga yang terhubung dapat kehilangan wilayahnya.">
                                                 @csrf
                                                 @method('DELETE')
                                                 <button type="submit" class="delete-toggle inline-flex h-9 w-9 items-center justify-center rounded-lg" title="Hapus wilayah" aria-label="Hapus wilayah">

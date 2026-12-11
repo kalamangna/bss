@@ -5,7 +5,6 @@ namespace Tests\Feature;
 use App\Models\Keluarga;
 use App\Models\KesehatanKeluarga;
 use App\Models\KesehatanPenduduk;
-use App\Models\Penduduk;
 use App\Models\Role;
 use App\Models\User;
 use App\Models\Wilayah;
@@ -174,9 +173,9 @@ class KesehatanKeluargaSearchTest extends TestCase
             ->assertSee('Indikasi stunting')
             ->assertSee('Status kehamilan')
             ->assertSee('Kondisi kesehatan lansia')
-            ->assertSee('<div><dt class="text-xs text-slate-500">Status kesehatan bayi/balita</dt><dd class="font-medium">Sehat</dd></div>', false)
+            ->assertSee('<div><dt class="text-xs text-slate-500">Status kesehatan bayi dan balita</dt><dd class="font-medium">Sehat</dd></div>', false)
             ->assertDontSee('>USIA KEHAMILAN</th>', false)
-            ->assertSee('Jumlah bayi/balita')
+            ->assertSee('Jumlah bayi dan balita')
             ->assertSee('Jumlah ibu hamil')
             ->assertSee('Jumlah lansia')
             ->assertViewHas('kesehatan', fn ($profile): bool => $profile->bayi_balita_count === 1
@@ -192,7 +191,7 @@ class KesehatanKeluargaSearchTest extends TestCase
         $this->actingAs($user)
             ->get('/kesehatan-keluarga/'.$profile->id.'/edit')
             ->assertOk()
-            ->assertSee('Anggota bayi/balita')
+            ->assertSee('Anggota bayi dan balita')
             ->assertSee('Tindak lanjut ibu hamil')
             ->assertSee('Anggota lansia')
             ->assertSee('Tindak lanjut tersimpan')

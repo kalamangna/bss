@@ -38,7 +38,7 @@
                     <th class="px-6 py-3 text-center">NIK</th>
                     <th class="px-6 py-3 text-center">KEPALA KELUARGA</th>
                     <th class="px-6 py-3 text-center">NOMOR KK</th>
-                    <th class="px-6 py-3 text-center">Jumlah bayi/balita</th>
+                    <th class="px-6 py-3 text-center">Jumlah bayi dan balita</th>
                     <th class="px-6 py-3 text-center">Ibu hamil</th>
                     <th class="px-6 py-3 text-center">Lansia</th>
                     <th class="px-6 py-3 text-center">Aksi</th>
@@ -88,7 +88,7 @@
         </select>
     </label>
     <div class="grid gap-3 text-sm">
-        <label class="flex items-center gap-2"><input id="kesehatan-ada-bayi" type="checkbox" name="ada_bayi_balita" value="1"> Ada bayi/balita</label>
+        <label class="flex items-center gap-2"><input id="kesehatan-ada-bayi" type="checkbox" name="ada_bayi_balita" value="1"> Ada bayi dan balita</label>
         <label class="flex items-center gap-2"><input type="checkbox" name="terdata_posyandu" value="1"> Terdata Posyandu</label>
         <label class="flex items-center gap-2"><input type="checkbox" name="rutin_posyandu" value="1"> Rutin Posyandu</label>
         <label class="flex items-center gap-2"><input id="kesehatan-ada-ibu-hamil" type="checkbox" name="ada_ibu_hamil" value="1"> Ada ibu hamil</label>
@@ -96,7 +96,7 @@
         <label class="flex items-center gap-2"><input id="kesehatan-ada-lansia" type="checkbox" name="ada_lansia" value="1"> Ada lansia</label>
     </div>
     <div id="kesehatan-bayi-followup" class="health-followup-panel hidden space-y-2 rounded-lg border border-amber-200 bg-amber-50 p-4">
-        <label class="block text-sm font-semibold text-slate-700">Anggota bayi/balita</label>
+        <label class="block text-sm font-semibold text-slate-700">Anggota bayi dan balita</label>
         <select id="kesehatan-bayi-members" name="bayi_balita_penduduk_ids[]" multiple class="block min-h-[92px] w-full border-slate-300 px-3 py-2 text-sm"></select>
         <p class="text-xs text-slate-500">Pilih anggota keluarga yang perlu ditindaklanjuti.</p>
     </div>
@@ -188,7 +188,7 @@
         setSectionEnabled(kesehatanBayiFollowup, showBayi);
         setSectionEnabled(kesehatanIbuFollowup, showIbu);
         setSectionEnabled(kesehatanLansiaFollowup, showLansia);
-        fillMemberSelect(kesehatanBayiMembers, (member) => member.is_bayi_balita, 'Tidak ada bayi/balita terdata.');
+        fillMemberSelect(kesehatanBayiMembers, (member) => member.is_bayi_balita, 'Tidak ada bayi dan balita terdata.');
         fillMemberSelect(kesehatanLansiaMembers, (member) => member.is_lansia, 'Tidak ada lansia terdata.');
         if (showIbu && !ibuFollowupRows?.children.length) addIbuFollowupRow();
         if (!showIbu && ibuFollowupRows) ibuFollowupRows.innerHTML = '';

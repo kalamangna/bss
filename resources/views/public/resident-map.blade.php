@@ -15,7 +15,7 @@
                         <option value="Perempuan">Perempuan</option>
                     </optgroup>
                     <optgroup label="Kategori penduduk">
-                        <option value="Bayi/Balita">Bayi/Balita</option>
+                        <option value="Bayi/Balita">Bayi dan Balita</option>
                         <option value="Dewasa">Dewasa</option>
                         <option value="Ibu Hamil">Ibu Hamil</option>
                         <option value="Lansia">Lansia</option>

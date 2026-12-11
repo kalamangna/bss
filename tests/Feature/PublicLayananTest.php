@@ -83,7 +83,7 @@ class PublicLayananTest extends TestCase
             ->assertSee('persetujuan_data');
 
         $this->get(route('public.layanan.apply', $layananAktif->firstWhere('slug', 'keterangan-kematian')))
-            ->assertSee('Nama almarhum/almarhumah')
+            ->assertSee('Nama almarhum atau almarhumah')
             ->assertSee('Penyebab kematian');
     }
 
@@ -93,7 +93,7 @@ class PublicLayananTest extends TestCase
         $layanan = JenisLayananPublik::query()->where('slug', 'keterangan-usaha')->firstOrFail();
         $penduduk = $this->createPenduduk('7301010101010001');
 
-        $this->postJson(route('public.layanan.lookup-nik', $layanan), ['nik' => $penduduk->nik])
+        $this->postJson(route('public.layanan.lookup-nik', $layanan), ['nik' => $penduduk->nik, 'tanggal_lahir' => '1990-01-02'])
             ->assertOk()
             ->assertExactJson([
                 'found' => true,
@@ -114,11 +114,15 @@ class PublicLayananTest extends TestCase
             ->assertJsonMissingPath('resident.no_kk')
             ->assertJsonMissingPath('resident.id');
 
-        $this->postJson(route('public.layanan.lookup-nik', $layanan), ['nik' => '7301010101019999'])
+        $this->postJson(route('public.layanan.lookup-nik', $layanan), ['nik' => '7301010101019999', 'tanggal_lahir' => '1990-01-02'])
             ->assertOk()
             ->assertExactJson(['found' => false]);
 
-        $this->postJson(route('public.layanan.lookup-nik', $layanan), ['nik' => '123'])
+        $this->postJson(route('public.layanan.lookup-nik', $layanan), ['nik' => $penduduk->nik, 'tanggal_lahir' => '1991-01-02'])
+            ->assertOk()
+            ->assertExactJson(['found' => false]);
+
+        $this->postJson(route('public.layanan.lookup-nik', $layanan), ['nik' => '123', 'tanggal_lahir' => '1990-01-02'])
             ->assertUnprocessable()
             ->assertJsonValidationErrors('nik');
     }

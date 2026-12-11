@@ -134,7 +134,7 @@
                         <dd class="detail-value mt-1 text-sm font-medium text-slate-800">{{ $penduduk->jenis_disabilitas ?: '-' }}</dd>
                     </div>
                     <div>
-                        <dt class="detail-label text-xs font-semibold uppercase tracking-wide text-slate-500">Memiliki BPJS/JKN</dt>
+                        <dt class="detail-label text-xs font-semibold uppercase tracking-wide text-slate-500">Memiliki BPJS Kesehatan</dt>
                         <dd class="detail-value mt-1 text-sm font-medium text-slate-800">{{ $penduduk->memiliki_bpjs ? 'Ya' : 'Tidak' }}</dd>
                     </div>
                     <div>

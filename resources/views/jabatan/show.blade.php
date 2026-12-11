@@ -23,7 +23,7 @@
                         <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m12.5 4.5 3 3M4 16l3.5-.7L16 6.8 13.2 4 4.7 12.5 4 16Z"/></svg>
                         Edit
                     </a>
-                    <form action="{{ route('jabatan.destroy', $jabatan) }}" method="POST" onsubmit="return confirm('Hapus jabatan ini?')">
+                    <form action="{{ route('jabatan.destroy', $jabatan) }}" method="POST" data-confirm="Hapus jabatan ini? Aparatur yang memakai jabatan ini perlu diperbarui.">
                         @csrf
                         @method('DELETE')
                         <button type="submit" class="inline-flex items-center gap-2 rounded-xl bg-rose-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-rose-700">

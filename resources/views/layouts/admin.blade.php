@@ -4046,7 +4046,7 @@
             <p id="sidebar-no-results" hidden class="px-3 py-4 text-xs text-[#9da3ad]" role="status">Menu tidak ditemukan.</p>
         </nav>
         <div class="sidebar-footer flex flex-col gap-2 border-t border-[#173655] p-3">
-            <form action="{{ route('logout') }}" method="POST">@csrf<button type="submit" class="mx-auto flex w-44 items-center justify-center gap-2 rounded-lg border border-[#294665] bg-[#102d4e] px-3 py-2.5 text-sm font-bold text-[#d6e1ed] transition hover:border-red-400 hover:bg-[#3f1d2a] hover:text-red-200"><svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h5v14h-5M10 8l-4 4 4 4M16 12H6"/></svg><span>Keluar</span></button></form>
+            <form action="{{ route('logout') }}" method="POST">@csrf<button type="submit" class="mx-auto flex w-44 items-center justify-center gap-2 rounded-lg border border-[#294665] bg-[#102d4e] px-3 py-2.5 text-sm font-bold text-[#d6e1ed] transition hover:border-red-400 hover:bg-[#3f1d2a] hover:text-red-200"><svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h5v14h-5M10 8l-4 4 4 4M16 12H6"/></svg><span>Logout</span></button></form>
         </div>
     </aside>
     @if (request()->routeIs('dashboard', 'profile.edit', 'wilayah.*', 'jabatan.*', 'keluarga.*', 'aparatur.*', 'desil-dtsn.*', 'penduduk.index', 'penduduk.create', 'penduduk.show', 'penduduk.edit', 'penduduk.map', 'rumah.index', 'rumah.show', 'ekonomi-keluarga.*', 'jenis-bantuan.*', 'penerima-bantuan.*', 'kesehatan-keluarga.*', 'kesehatan-penduduk.*', 'permohonan-layanan.*', 'lapor-bongki-admin.*', 'dokumen.*', 'admin.galeri.*', 'admin.berita.*', 'admin.pengumuman.*', 'reports.*', 'audit.index', 'notifications.index', 'users.index', 'users.show', 'users.edit'))
@@ -4106,7 +4106,7 @@
                     <div class="mt-2 border-t border-slate-200 pt-2.5">
                         <p class="px-2 pb-1.5 text-xs font-bold text-slate-700">Pengaturan Tampilan</p>
                         <button type="button" class="display-theme-option display-theme-toggle" data-theme-toggle role="switch" aria-label="Mode Terang/Gelap" aria-checked="false">
-                            <span class="text-sm font-medium">Mode Terang/Gelap</span>
+                            <span class="text-sm font-medium">Ganti Mode Tampilan</span>
                             <span class="display-theme-indicator" aria-hidden="true"></span>
                         </button>
                     </div>
@@ -4274,5 +4274,6 @@
         });
         sidebarOverlay?.addEventListener('click', () => setSidebar(false)); setTheme(localStorage.getItem('bss-theme') === 'dark');
     </script>
+<x-confirm-dialog />
 </body>
 </html>

@@ -65,7 +65,7 @@
         @endif
         <div class="grid gap-3 text-sm sm:grid-cols-2">
             @foreach ([
-                'ada_bayi_balita' => 'Ada bayi/balita',
+                'ada_bayi_balita' => 'Ada bayi dan balita',
                 'terdata_posyandu' => 'Terdata Posyandu',
                 'rutin_posyandu' => 'Rutin Posyandu',
                 'ada_ibu_hamil' => 'Ada ibu hamil',
@@ -80,7 +80,7 @@
             @endforeach
         </div>
         <div id="edit-kesehatan-bayi-followup" data-persist="{{ $existingBayiFollowups->isNotEmpty() ? 'true' : 'false' }}" class="health-followup-panel space-y-2 rounded-lg border border-amber-200 bg-amber-50 p-4">
-            <label class="block text-sm font-semibold text-slate-700">Anggota bayi/balita</label>
+            <label class="block text-sm font-semibold text-slate-700">Anggota bayi dan balita</label>
             <select id="edit-kesehatan-bayi-members" name="bayi_balita_penduduk_ids[]" multiple class="block min-h-[92px] w-full border-slate-300 px-3 py-2 text-sm"></select>
             <p class="text-xs text-slate-500">Pilih anggota baru yang perlu ditindaklanjuti.</p>
         </div>
@@ -189,7 +189,7 @@
         setEditPanel(editBayiPanel, showBayi);
         setEditPanel(editIbuPanel, showIbu);
         setEditPanel(editLansiaPanel, showLansia);
-        fillEditMembers(editBayiMembers, (member) => member.is_bayi_balita, 'Tidak ada bayi/balita terdata.');
+        fillEditMembers(editBayiMembers, (member) => member.is_bayi_balita, 'Tidak ada bayi dan balita terdata.');
         fillEditMembers(editLansiaMembers, (member) => member.is_lansia, 'Tidak ada lansia terdata.');
         if (showIbu && !editIbuRows?.children.length) {
             if (existingPregnancyFollowups.length) existingPregnancyFollowups.forEach((followup) => addEditIbuRow(followup));

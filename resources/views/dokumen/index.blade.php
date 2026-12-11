@@ -133,7 +133,7 @@
                                             <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M5 17v3h14v-3"/></svg>
                                         </a>
                                         @if (auth()->user()?->role?->hasPermission('domain.manage'))
-                                            <form action="{{ route('dokumen.destroy', $item) }}" method="POST" onsubmit="return confirm('Hapus arsip beserta file-nya? Tindakan ini tidak dapat dibatalkan.')">
+                                            <form action="{{ route('dokumen.destroy', $item) }}" method="POST" data-confirm="Hapus arsip beserta file-nya? Tindakan ini tidak dapat dibatalkan.">
                                                 @csrf
                                                 @method('DELETE')
                                                 <button type="submit" title="Hapus {{ $item->judul }}" aria-label="Hapus {{ $item->judul }}" class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-rose-200 bg-rose-50 text-rose-700 transition hover:bg-rose-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-600">

@@ -116,7 +116,7 @@
                                                 <path d="M2.25 12s3.75-6.75 9.75-6.75S21.75 12 21.75 12 17.99 18.75 12 18.75 2.25 12 2.25 12Zm9.75 3.375A3.375 3.375 0 1 0 12 8.625a3.375 3.375 0 0 0 0 6.75Z"/>
                                             </svg>
                                         </a>
-                                        <form action="{{ route('keluarga.destroy', $item) }}" method="POST" onsubmit="return confirm('{{ $item->status_aktif ? 'Nonaktifkan' : 'Hapus permanen' }} data keluarga ini?')">
+                                        <form action="{{ route('keluarga.destroy', $item) }}" method="POST" data-confirm="{{ $item->status_aktif ? 'Nonaktifkan' : 'Hapus permanen' }} data keluarga ini?">
                                             @csrf
                                             @method('DELETE')
                                             <button type="submit" class="delete-toggle inline-flex h-9 w-9 items-center justify-center rounded-lg" title="{{ $item->status_aktif ? 'Nonaktifkan keluarga' : 'Hapus permanen keluarga' }}" aria-label="{{ $item->status_aktif ? 'Nonaktifkan keluarga' : 'Hapus permanen keluarga' }}">

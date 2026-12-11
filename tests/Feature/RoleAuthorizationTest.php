@@ -2,8 +2,8 @@
 
 namespace Tests\Feature;
 
-use App\Models\Role;
 use App\Models\Permission;
+use App\Models\Role;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Route;
@@ -128,7 +128,7 @@ class RoleAuthorizationTest extends TestCase
             ->assertSee('Keluarga aktif')
             ->assertSee('Status pekerjaan')
             ->assertSee('Keluarga per wilayah')
-                ->assertSee('Klasifikasi usia')
+            ->assertSee('Klasifikasi usia')
             ->assertSee('Pendataan terbaru');
 
         $this->actingAs($user)
@@ -138,7 +138,7 @@ class RoleAuthorizationTest extends TestCase
             ->assertSee('id="bss-greeting-line"', false)
             ->assertSee('>Nomor</th>', false)
             ->assertSee('>Waktu</th>', false)
-            ->assertSee('>Tabel/Record</th>', false)
+            ->assertSee('>Tabel dan Data</th>', false)
             ->assertSee('text-center', false)
             ->assertSee('audit-filter-toolbar', false)
             ->assertSee('audit-filter-label--blue', false)
@@ -164,7 +164,7 @@ class RoleAuthorizationTest extends TestCase
             ->assertSee('id="bss-greeting-line"', false)
             ->assertSee('>Nomor</th>', false)
             ->assertSee('>Waktu</th>', false)
-            ->assertSee('>Tabel/Record</th>', false)
+            ->assertSee('>Tabel dan Data</th>', false)
             ->assertDontSee('Filter audit log')
             ->assertDontSee('Terapkan filter')
             ->assertDontSee('text-amber-700">BSS Bongki</p>', false);

@@ -2,11 +2,11 @@
 
 namespace Tests\Feature;
 
-use App\Models\Role;
 use App\Models\Keluarga;
 use App\Models\KesehatanPenduduk;
 use App\Models\Penduduk;
 use App\Models\Permission;
+use App\Models\Role;
 use App\Models\User;
 use App\Models\Wilayah;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -430,7 +430,7 @@ class KesehatanPendudukPageTest extends TestCase
             ->assertSee('RW')
             ->assertSee('RT')
             ->assertSee('001')
-            ->assertSee('Status kesehatan bayi/balita')
+            ->assertSee('Status kesehatan bayi dan balita')
             ->assertSee('Indikasi stunting')
             ->assertDontSee('Status kehamilan')
             ->assertDontSee('Usia kehamilan');
